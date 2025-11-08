@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>唐诗诗人性格测试 - 16型人格版</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Ma Shan Zheng', cursive, sans-serif;
+            background: linear-gradient(135deg, #f9f3e9 0%, #e8d9c5 100%);
+            color: #5c3d2e;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background-color: rgba(255, 250, 240, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            border: 1px solid #d4b896;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed #d4b896;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            color: #8b4513;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0522d;
+        }
+        
+        .intro {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .question-container {
+            display: none;
+            margin-bottom: 30px;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        .question {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #5c3d2e;
+            text-align: center;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .option {
+            background-color: #f5e8d0;
+            border: 2px solid #d4b896;
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            user-select: none;
+        }
+        
+        .option:hover {
+            background-color: #e8d9c5;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .option.selected {
+            background-color: #d4b896;
+            color: #5c3d2e;
+            border-color: #8b4513;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        button {
+            background-color: #8b4513;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-family: 'Ma Shan Zheng', cursive;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        button:hover {
+            background-color: #a0522d;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .result-container {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .poet-name {
+            font-size: 2.5rem;
+            color: #8b4513;
+            margin: 20px 0;
+        }
+        
+        .poet-period {
+            font-size: 1.2rem;
+            color: #a0522d;
+            margin-bottom: 20px;
+        }
+        
+        .personality-type {
+            font-size: 1.5rem;
+            color: #5c3d2e;
+            margin-bottom: 10px;
+            background-color: #f5e8d0;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        .poet-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 20px auto;
+            border: 5px solid #d4b896;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .poet-description {
+            text-align: left;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            background-color: #f5e8d0;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #8b4513;
+        }
+        
+        .personality-traits {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .trait {
+            background-color: #d4b896;
+            color: #5c3d2e;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .poem-example {
+            font-style: italic;
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f9f3e9;
+            border-radius: 10px;
+            border: 1px dashed #d4b896;
+        }
+        
+        .restart-btn {
+            margin-top: 20px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #f5e8d0;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: #8b4513;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .personality-details {
+            text-align: left;
+            margin: 20px 0;
+            background-color: #f9f3e9;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #d4b896;
+        }
+        
+        .personality-details h3 {
+            color: #8b4513;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .question {
+                font-size: 1.2rem;
+            }
+            
+            .option {
+                padding: 12px;
+                font-size: 1rem;
+            }
+            
+            .personality-traits {
+                gap: 5px;
+            }
+            
+            .trait {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>唐诗诗人性格测试</h1>
+            <p class="subtitle">测测你的16型人格对应哪位唐代诗人</p>
+        </header>
+        
+        <div class="intro">
+            <p>唐代是中国诗歌的黄金时代，涌现了众多风格迥异的诗人。</p>
+            <p>通过回答几个简单问题，发现你的16型人格与哪位唐代诗人最为相似！</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        
+        <!-- 问题1 -->
+        <div class="question-container active" id="question1">
+            <div class="question">1. 在社交场合中，你通常：</div>
+            <div class="options">
+                <div class="option" data-value="E">热情开朗，喜欢与人交流</div>
+                <div class="option" data-value="I">安静观察，与少数人深入交谈</div>
+                <div class="option" data-value="S">关注当下，享受实际互动</div>
+                <div class="option" data-value="N">思考深层意义，寻找思想共鸣</div>
+            </div>
+        </div>
+        
+        <!-- 问题2 -->
+        <div class="question-container" id="question2">
+            <div class="question">2. 面对挑战时，你倾向于：</div>
+            <div class="options">
+                <div class="option" data-value="T">理性分析，逻辑解决问题</div>
+                <div class="option" data-value="F">考虑他人感受，寻求和谐方案</div>
+                <div class="option" data-value="J">制定计划，按部就班执行</div>
+                <div class="option" data-value="P">灵活应对，保持开放选择</div>
+            </div>
+        </div>
+        
+        <!-- 问题3 -->
+        <div class="question-container" id="question3">
+            <div class="question">3. 你更欣赏哪种自然景观：</div>
+            <div class="options">
+                <div class="option" data-value="S">壮丽山川，气势磅礴</div>
+                <div class="option" data-value="N">静谧田园，意境深远</div>
+                <div class="option" data-value="F">幽深林泉，情感寄托</div>
+                <div class="option" data-value="T">辽阔边塞，逻辑秩序</div>
+            </div>
+        </div>
+        
+        <!-- 问题4 -->
+        <div class="question-container" id="question4">
+            <div class="question">4. 对于人生理想，你更看重：</div>
+            <div class="options">
+                <div class="option" data-value="J">建功立业，名留青史</div>
+                <div class="option" data-value="P">修身养性，精神自由</div>
+                <div class="option" data-value="F">服务社会，关怀民生</div>
+                <div class="option" data-value="T">理性思考，探求真理</div>
+            </div>
+        </div>
+        
+        <!-- 问题5 -->
+        <div class="question-container" id="question5">
+            <div class="question">5. 你的创作风格更接近：</div>
+            <div class="options">
+                <div class="option" data-value="N">豪放不羁，想象丰富</div>
+                <div class="option" data-value="S">沉郁顿挫，关注现实</div>
+                <div class="option" data-value="F">清新自然，情感真挚</div>
+                <div class="option" data-value="T">理性思辨，逻辑清晰</div>
+            </div>
+        </div>
+        
+        <!-- 问题6 -->
+        <div class="question-container" id="question6">
+            <div class="question">6. 在团队中，你通常是：</div>
+            <div class="options">
+                <div class="option" data-value="E">组织者，带领大家前进</div>
+                <div class="option" data-value="I">思考者，提供深度见解</div>
+                <div class="option" data-value="F">调解者，关注团队和谐</div>
+                <div class="option" data-value="T">分析者，提供解决方案</div>
+            </div>
+        </div>
+        
+        <!-- 问题7 -->
+        <div class="question-container" id="question7">
+            <div class="question">7. 你更倾向于如何做决定：</div>
+            <div class="options">
+                <div class="option" data-value="T">基于客观事实和逻辑</div>
+                <div class="option" data-value="F">考虑价值观和他人感受</div>
+                <div class="option" data-value="J">快速决定，坚持计划</div>
+                <div class="option" data-value="P">收集信息，保持灵活性</div>
+            </div>
+        </div>
+        
+        <!-- 导航按钮 -->
+        <div class="navigation">
+            <button id="prev-btn" disabled>上一题</button>
+            <button id="next-btn">下一题</button>
+        </div>
+        
+        <!-- 结果页面 -->
+        <div class="result-container" id="result-container">
+            <h2>测试结果</h2>
+            <div class="poet-name" id="poet-name">李白</div>
+            <div class="poet-period" id="poet-period">盛唐诗人</div>
+            <div class="personality-type" id="personality-type">ENFP 提倡者</div>
+            
+            <div class="personality-traits" id="personality-traits">
+                <!-- 人格特质将通过JS动态生成 -->
+            </div>
+            
+            <img class="poet-image" id="poet-image" src="https://p1.itc.cn/q_70/images03/20221019/6a08990757af4bd2ac0efb510f35d7e1.jpeg" alt="诗人画像">
+            
+            <div class="personality-details">
+                <h3>人格类型解析</h3>
+                <div id="personality-description">
+                    <!-- 人格描述将通过JS动态生成 -->
+                </div>
+            </div>
+            
+            <div class="poet-description" id="poet-description">
+                <!-- 诗人描述将通过JS动态生成 -->
+            </div>
+            
+            <div class="poem-example" id="poem-example">
+                <!-- 诗句示例将通过JS动态生成 -->
+            </div>
+            
+            <button class="restart-btn" id="restart-btn">重新测试</button>
+        </div>
+    </div>
+
+    <script>
+        // 问题和答案数据
+        const questions = [
+            {
+                id: 1,
+                text: "在社交场合中，你通常：",
+                options: [
+                    { text: "热情开朗，喜欢与人交流", value: "E" },
+                    { text: "安静观察，与少数人深入交谈", value: "I" },
+                    { text: "关注当下，享受实际互动", value: "S" },
+                    { text: "思考深层意义，寻找思想共鸣", value: "N" }
+                ]
+            },
+            {
+                id: 2,
+                text: "面对挑战时，你倾向于：",
+                options: [
+                    { text: "理性分析，逻辑解决问题", value: "T" },
+                    { text: "考虑他人感受，寻求和谐方案", value: "F" },
+                    { text: "制定计划，按部就班执行", value: "J" },
+                    { text: "灵活应对，保持开放选择", value: "P" }
+                ]
+            },
+            {
+                id: 3,
+                text: "你更欣赏哪种自然景观：",
+                options: [
+                    { text: "壮丽山川，气势磅礴", value: "S" },
+                    { text: "静谧田园，意境深远", value: "N" },
+                    { text: "幽深林泉，情感寄托", value: "F" },
+                    { text: "辽阔边塞，逻辑秩序", value: "T" }
+                ]
+            },
+            {
+                id: 4,
+                text: "对于人生理想，你更看重：",
+                options: [
+                    { text: "建功立业，名留青史", value: "J" },
+                    { text: "修身养性，精神自由", value: "P" },
+                    { text: "服务社会，关怀民生", value: "F" },
+                    { text: "理性思考，探求真理", value: "T" }
+                ]
+            },
+            {
+                id: 5,
+                text: "你的创作风格更接近：",
+                options: [
+                    { text: "豪放不羁，想象丰富", value: "N" },
+                    { text: "沉郁顿挫，关注现实", value: "S" },
+                    { text: "清新自然，情感真挚", value: "F" },
+                    { text: "理性思辨，逻辑清晰", value: "T" }
+                ]
+            },
+            {
+                id: 6,
+                text: "在团队中，你通常是：",
+                options: [
+                    { text: "组织者，带领大家前进", value: "E" },
+                    { text: "思考者，提供深度见解", value: "I" },
+                    { text: "调解者，关注团队和谐", value: "F" },
+                    { text: "分析者，提供解决方案", value: "T" }
+                ]
+            },
+            {
+                id: 7,
+                text: "你更倾向于如何做决定：",
+                options: [
+                    { text: "基于客观事实和逻辑", value: "T" },
+                    { text: "考虑价值观和他人感受", value: "F" },
+                    { text: "快速决定，坚持计划", value: "J" },
+                    { text: "收集信息，保持灵活性", value: "P" }
+                ]
+            }
+        ];
+
+        // 16型人格与诗人对应数据
+        const personalityTypes = {
+            "ISTJ": {
+                name: "物流师",
+                poet: "杜甫",
+                period: "盛唐诗人",
+                image: "https://pic.baike.soso.com/ugc/baikepic2/21079/20220213121706-608162725_png_478_513_370672.jpg/0",
+                traits: ["务实", "有责任感", "注重细节", "可靠", "传统"],
+                description: "ISTJ类型的人务实、有责任感，做事有条理，注重细节和传统。他们可靠、忠诚，善于通过经验和事实来解决问题。",
+                poetDescription: "你的性格与杜甫最为相似！杜甫是唐代伟大的现实主义诗人，被誉为'诗圣'。他心系天下，关注民生疾苦，诗歌深沉厚重，充满社会责任感。你像杜甫一样，具有强烈的社会责任感和同情心，善于观察和思考，对事物有深刻的理解和洞察。",
+                poem: "国破山河在，城春草木深。<br>感时花溅泪，恨别鸟惊心。"
+            },
+            "ISFJ": {
+                name: "守护者",
+                poet: "顾况",
+                period: "中唐诗人",
+                image: "https://tse4.mm.bing.net/th/id/OIP.jr2XA3L9vIN937r-IOQojQAAAA?w=190&h=240&rs=1&pid=ImgDetMain&o=7&rm=3",
+                traits: ["体贴", "有责任心", "传统", "务实", "善解人意"],
+                description: "ISFJ类型的人温暖、体贴，有强烈的责任感，善于照顾他人。他们重视传统和稳定，做事认真细致。",
+                poetDescription: "你的性格与顾况最为相似！顾况是中唐诗人，诗风平实，关怀民生。他善于观察社会现象，关注普通人的生活。你像顾况一样，具有关怀他人的品质，注重实际，善于发现生活中的细节之美。",
+                poem: "囝生闽方，闽吏得之，乃绝其阳。<br>为臧为获，致金满屋。"
+            },
+            "INFJ": {
+                name: "提倡者",
+                poet: "陈子昂",
+                period: "初唐诗人",
+                image: "https://n.sinaimg.cn/sinakd10120/165/w1080h685/20210904/7854-6a9f704497ca528ae70a258d864f8fe0.jpg",
+                traits: ["理想主义", "有洞察力", "有原则", "富有同情心", "有远见"],
+                description: "INFJ类型的人富有洞察力和同情心，有强烈的价值观和理想主义。他们善于理解复杂的人际关系，追求有意义的生活。",
+                poetDescription: "你的性格与陈子昂最为相似！陈子昂是初唐诗人，他的诗歌充满理想主义和对社会现实的深刻洞察。他主张诗歌革新，追求高尚的艺术境界。你像陈子昂一样，具有深刻的洞察力和理想主义，关注社会问题，追求精神世界的升华。",
+                poem: "前不见古人，后不见来者。<br>念天地之悠悠，独怆然而涕下。"
+            },
+            "INTJ": {
+                name: "建筑师",
+                poet: "柳宗元",
+                period: "中唐诗人",
+                image: "https://tse4.mm.bing.net/th/id/OIP.5VxNKbTW2CrDfv-NIE_wmAAAAA?rs=1&pid=ImgDetMain&o=7&rm=3",
+                traits: ["战略思维", "独立", "果断", "有远见", "理性"],
+                description: "INTJ类型的人具有战略思维和理性分析能力，独立自主，追求知识和能力。他们善于制定长远计划并坚持执行。",
+                poetDescription: "你的性格与柳宗元最为相似！柳宗元是中唐著名文学家、思想家，他的诗文理性深刻，富有批判精神。他独立思考，不随波逐流。你像柳宗元一样，具有理性思维和独立精神，善于分析问题，追求真理和智慧。",
+                poem: "千山鸟飞绝，万径人踪灭。<br>孤舟蓑笠翁，独钓寒江雪。"
+            },
+            "ISTP": {
+                name: "鉴赏家",
+                poet: "王维",
+                period: "盛唐诗人",
+                image: "https://tse1.mm.bing.net/th/id/OIP.3v29OlUUgng9qBxHVTsGtwHaIP?rs=1&pid=ImgDetMain&o=7&rm=3",
+                traits: ["务实", "灵活", "冷静", "善于观察", "独立"],
+                description: "ISTP类型的人务实、灵活，善于观察和分析，喜欢亲手解决问题。他们冷静理性，享受自由和独立。",
+                poetDescription: "你的性格与王维最为相似！王维是唐代著名的山水田园诗人，被誉为'诗佛'。他性格恬淡宁静，追求精神超脱，诗歌意境深远，充满禅意。你像王维一样，内心平和宁静，善于发现生活中的美，追求精神世界的丰富和内心的和谐。",
+                poem: "空山新雨后，天气晚来秋。<br>明月松间照，清泉石上流。"
+            },
+            "ISFP": {
+                name: "探险家",
+                poet: "孟浩然",
+                period: "盛唐诗人",
+                image: "https://tse4.mm.bing.net/th/id/OIP._j1RwxerJElvE9dGEVsmOQHaHU?rs=1&pid=ImgDetMain&o=7&rm=3",
+                traits: ["温和", "敏感", "艺术气质", "灵活", "善解人意"],
+                description: "ISFP类型的人温和、敏感，具有艺术气质和审美眼光。他们重视个人价值观，享受当下的美好体验。",
+                poetDescription: "你的性格与孟浩然最为相似！孟浩然是盛唐著名的山水田园诗人，他热爱自然，诗风清新淡雅。他性格温和，不慕名利，享受与自然和谐相处的生活。你像孟浩然一样，具有温和敏感的性格，热爱自然与自由，善于发现和欣赏生活中的美好。",
+                poem: "春眠不觉晓，处处闻啼鸟。<br>夜来风雨声，花落知多少。"
+            },
+            "INFP": {
+                name: "调停者",
+                poet: "李商隐",
+                period: "晚唐诗人",
+                image: "https://th.bing.com/th/id/R.74bc48f8d77a31f2f38e1cf4b389ffb1?rik=zmrPhGtSI8VRbA&riu=http%3a%2f%2fpic.baike.soso.com%2fugc%2fbaikepic2%2f10256%2fcut-20171013151343-1490187615_jpg_289_362_15811.jpg%2f300&ehk=C4vFMuZMWn90%2fY59m0oRGN5q5neeuNYf5juGrCz1URU%3d&risl=&pid=ImgRaw&r=0",
+                traits: ["理想主义", "有同情心", "有创造力", "敏感", "忠诚"],
+                description: "INFP类型的人理想主义，富有同情心和创造力，重视个人价值观。他们敏感细腻，追求有意义的生活和人际关系。",
+                poetDescription: "你的性格与李商隐最为相似！李商隐是晚唐著名诗人，诗歌深情绵邈，含蓄婉转，善于表达复杂微妙的情感。你像李商隐一样，情感丰富细腻，内心世界复杂深邃，善于用含蓄的方式表达情感，对美有独特的感受力。",
+                poem: "相见时难别亦难，东风无力百花残。<br>春蚕到死丝方尽，蜡炬成灰泪始干。"
+            },
+            "INTP": {
+                name: "逻辑学家",
+                poet: "刘禹锡",
+                period: "中唐诗人",
+                image: "https://tse1.mm.bing.net/th/id/OIP.7HcQsDzRPskOFlJtsLSVJAAAAA?rs=1&pid=ImgDetMain&o=7&rm=3",
+                traits: ["理性", "好奇", "创新", "独立", "逻辑思维"],
+                description: "INTP类型的人理性、好奇，具有创新思维和逻辑分析能力。他们喜欢探索复杂理论，追求知识和理解。",
+                poetDescription: "你的性格与刘禹锡最为相似！刘禹锡是中唐著名诗人，他的诗歌富有哲理和批判精神。他思想深邃，理性乐观，善于从历史中汲取智慧。你像刘禹锡一样，具有理性思维和探索精神，善于分析问题，追求真理和智慧。",
+                poem: "沉舟侧畔千帆过，病树前头万木春。<br>今日听君歌一曲，暂凭杯酒长精神。"
+            },
+            "ESTP": {
+                name: "企业家",
+                poet: "岑参",
+                period: "盛唐诗人",
+                image: "https://tse2.mm.bing.net/th/id/OIP.u5iciDQeZByTLdMC6i4BggHaJQ?rs=1&pid=ImgDetMain&o=7&rm=3",
+                traits: ["精力充沛", "务实", "灵活", "冒险精神", "善于交际"],
+                description: "ESTP类型的人精力充沛，务实灵活，喜欢冒险和实际行动。他们善于交际，享受当下的刺激和挑战。",
+                poetDescription: "你的性格与岑参最为相似！岑参是盛唐著名边塞诗人，他的诗歌雄奇壮丽，充满冒险精神和豪情壮志。他热爱边塞生活，善于描绘奇异壮丽的边疆风光。你像岑参一样，充满活力和冒险精神，喜欢挑战和新鲜事物，善于在行动中寻找乐趣。",
+                poem: "北风卷地白草折，胡天八月即飞雪。<br>忽如一夜春风来，千树万树梨花开。"
+            },
+            "ESFP": {
+                name: "表演者",
+                poet: "贺知章",
+                period: "盛唐诗人",
+                image: "https://tse1.mm.bing.net/th/id/OIP.QBa4jaxFwgnUKVEw6JMNqgAAAA?rs=1&pid=ImgDetMain&o=7&rm=3",
+                traits: ["热情", "友善", "活泼", "务实", "享受生活"],
+                description: "ESFP类型的人热情、友善，活泼开朗，喜欢与他人互动。他们务实，享受生活中的乐趣和美好体验。",
+                poetDescription: "你的性格与贺知章最为相似！贺知章是盛唐著名诗人，他性格豪爽开朗，喜欢交友和宴饮，是'饮中八仙'之一。他诗风清新自然，充满生活情趣。你像贺知章一样，热情开朗，善于交际，享受生活中的美好时刻，带给他人欢乐和活力。",
+                poem: "少小离家老大回，乡音无改鬓毛衰。<br>儿童相见不相识，笑问客从何处来。"
+            },
+            "ENFP": {
+                name: "竞选者",
+                poet: "李白",
+                period: "盛唐诗人",
+                image: "https://p1.itc.cn/q_70/images03/20221019/6a08990757af4bd2ac0efb510f35d7e1.jpeg",
+                traits: ["热情", "有创造力", "乐观", "善于交际", "理想主义"],
+                description: "ENFP类型的人热情、有创造力，乐观向上，善于激励他人。他们理想主义，喜欢探索新的可能性和人际关系。",
+                poetDescription: "你的性格与李白最为相似！李白是唐代最著名的浪漫主义诗人，被誉为'诗仙'。他性格豪放不羁，热爱自由，喜欢游历名山大川。他的诗歌充满奇特的想象和夸张的修辞，气势磅礴，语言华丽。你像李白一样，拥有丰富的想象力和创造力，不愿受传统束缚，追求精神自由和个性表达。",
+                poem: "君不见黄河之水天上来，奔流到海不复回。<br>君不见高堂明镜悲白发，朝如青丝暮成雪。"
+            },
+            "ENTP": {
+                name: "辩论家",
+                poet: "韩愈",
+                period: "中唐诗人",
+                image: "https://pic.baike.soso.com/ugc/baikepic2/0/20230630095552-71043113_jpeg_330_390_103215.jpg/300",
+                traits: ["聪明", "创新", "直言不讳", "知识渊博", "善于分析"],
+                description: "ENTP类型的人聪明、创新，喜欢辩论和智力挑战。他们知识渊博，善于分析问题，提出新颖的解决方案。",
+                poetDescription: "你的性格与韩愈最为相似！韩愈是中唐著名文学家、思想家，他勇于创新，反对骈文，倡导古文运动。他直言敢谏，富有批判精神。你像韩愈一样，具有创新思维和批判精神，善于分析问题，勇于挑战传统，追求真理和进步。",
+                poem: "世有伯乐，然后有千里马。<br>千里马常有，而伯乐不常有。"
+            },
+            "ESTJ": {
+                name: "总经理",
+                poet: "高适",
+                period: "盛唐诗人",
+                image: "https://th.bing.com/th/id/R.2c3c6f1ba8d9cac563793b1528ac88a6?rik=TsNagtmBzqBg%2bA&riu=http%3a%2f%2fpic.baike.soso.com%2fugc%2fbaikepic2%2f22782%2f20170411223523-1156799566.jpg%2f0&ehk=ccN3RGN%2boOHFjJwW8Vfka8tkO0t882ZQi8b2u8mcraE%3d&risl=&pid=ImgRaw&r=0",
+                traits: ["务实", "有组织力", "果断", "负责任", "传统"],
+                description: "ESTJ类型的人务实、有组织力，果断坚决，善于管理和执行。他们重视传统和秩序，有强烈的责任感。",
+                poetDescription: "你的性格与高适最为相似！高适是盛唐著名边塞诗人，他胸怀大志，关注国事，有强烈的功业心。他为人正直，做事果断，有领导才能。你像高适一样，具有务实精神和组织能力，做事果断，有责任感，善于在现实中追求目标和成就。",
+                poem: "千里黄云白日曛，北风吹雁雪纷纷。<br>莫愁前路无知己，天下谁人不识君。"
+            },
+            "ESFJ": {
+                name: "执政官",
+                poet: "王之涣",
+                period: "盛唐诗人",
+                image: "https://tse4.mm.bing.net/th/id/OIP.Sb6BucHIaVJY4UymrKzHXwAAAA?rs=1&pid=ImgDetMain&o=7&rm=3",
+                traits: ["友善", "有责任心", "乐于助人", "传统", "善于交际"],
+                description: "ESFJ类型的人友善、有责任心，乐于助人，重视和谐的人际关系。他们传统，善于组织社交活动。",
+                poetDescription: "你的性格与王之涣最为相似！王之涣是盛唐著名诗人，他性格开朗，善于交际，诗风豪放雄浑。他关注社会，富有同情心。你像王之涣一样，具有友善和责任感，善于与人相处，关注社会和谐，在团队中往往扮演协调者的角色。",
+                poem: "白日依山尽，黄河入海流。<br>欲穷千里目，更上一层楼。"
+            },
+            "ENFJ": {
+                name: "主人公",
+                poet: "白居易",
+                period: "中唐诗人",
+                image: "https://pic.baike.soso.com/ugc/baikepic2/0/20231031180611-1966915416_jpeg_672_896_330377.jpg/300",
+                traits: ["有魅力", "有同情心", "有领导力", "理想主义", "善于沟通"],
+                description: "ENFJ类型的人有魅力、有同情心，具有领导力和沟通能力。他们理想主义，善于激励他人，追求共同成长。",
+                poetDescription: "你的性格与白居易最为相似！白居易是中唐伟大的现实主义诗人，他关注社会现实，诗歌通俗易懂，富有感染力。他主张'文章合为时而著，歌诗合为事而作'，具有强烈的社会责任感。你像白居易一样，具有领导力和同情心，善于沟通和激励他人，关注社会问题，追求公平和正义。",
+                poem: "离离原上草，一岁一枯荣。<br>野火烧不尽，春风吹又生。"
+            },
+            "ENTJ": {
+                name: "指挥官",
+                poet: "杜牧",
+                period: "晚唐诗人",
+                image: "https://p1.ssl.qhimg.com/t01102fa6f664d1e66d.png",
+                traits: ["果断", "有战略眼光", "有领导力", "知识渊博", "高效"],
+                description: "ENTJ类型的人果断、有战略眼光，具有领导力和组织能力。他们知识渊博，善于制定和执行长远计划。",
+                poetDescription: "你的性格与杜牧最为相似！杜牧是晚唐著名诗人，他胸怀大志，关注国事，富有政治洞察力。他的诗歌豪健俊爽，富有历史厚重感。你像杜牧一样，具有战略眼光和领导才能，善于分析复杂局势，制定长远计划，追求卓越和成功。",
+                poem: "折戟沉沙铁未销，自将磨洗认前朝。<br>东风不与周郎便，铜雀春深锁二乔。"
+            }
+        };
+
+        // 当前问题索引
+        let currentQuestionIndex = 0;
+        // 用户答案
+        let userAnswers = [];
+        
+        // DOM元素
+        const questionContainers = document.querySelectorAll('.question-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const resultContainer = document.getElementById('result-container');
+        const progressBar = document.getElementById('progress');
+        
+        // 初始化
+        function init() {
+            updateProgressBar();
+            setupEventListeners();
+            updateButtonState();
+        }
+        
+        // 设置事件监听器
+        function setupEventListeners() {
+            // 选项点击事件 - 使用事件委托
+            document.querySelectorAll('.question-container').forEach(container => {
+                container.addEventListener('click', function(e) {
+                    if (e.target.classList.contains('option')) {
+                        handleOptionClick(e.target);
+                    }
+                });
+            });
+            
+            // 上一题按钮
+            prevBtn.addEventListener('click', goToPreviousQuestion);
+            
+            // 下一题按钮
+            nextBtn.addEventListener('click', goToNextQuestion);
+            
+            // 重新测试按钮
+            restartBtn.addEventListener('click', restartTest);
+        }
+        
+        // 处理选项点击
+        function handleOptionClick(option) {
+            // 移除同一问题中其他选项的选中状态
+            const parent = option.parentElement;
+            parent.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // 选中当前选项
+            option.classList.add('selected');
+            
+            // 保存答案
+            const questionId = parseInt(option.closest('.question-container').id.replace('question', ''));
+            userAnswers[questionId - 1] = option.dataset.value;
+            
+            // 更新按钮状态
+            updateButtonState();
+        }
+        
+        // 更新按钮状态
+        function updateButtonState() {
+            const currentQuestion = questionContainers[currentQuestionIndex];
+            const hasSelectedOption = currentQuestion.querySelector('.option.selected') !== null;
+            
+            // 更新上一题按钮状态
+            prevBtn.disabled = currentQuestionIndex === 0;
+            
+            // 更新下一题按钮状态
+            if (currentQuestionIndex === questionContainers.length - 1) {
+                nextBtn.textContent = '查看结果';
+                nextBtn.disabled = !hasSelectedOption;
+            } else {
+                nextBtn.textContent = '下一题';
+                nextBtn.disabled = !hasSelectedOption;
+            }
+        }
+        
+        // 转到下一题
+        function goToNextQuestion() {
+            if (currentQuestionIndex === questionContainers.length - 1) {
+                // 如果是最后一题，显示结果
+                showResult();
+            } else {
+                // 转到下一题
+                questionContainers[currentQuestionIndex].classList.remove('active');
+                currentQuestionIndex++;
+                questionContainers[currentQuestionIndex].classList.add('active');
+                updateProgressBar();
+                updateButtonState();
+            }
+        }
+        
+        // 转到上一题
+        function goToPreviousQuestion() {
+            questionContainers[currentQuestionIndex].classList.remove('active');
+            currentQuestionIndex--;
+            questionContainers[currentQuestionIndex].classList.add('active');
+            updateProgressBar();
+            updateButtonState();
+        }
+        
+        // 更新进度条
+        function updateProgressBar() {
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+        
+        // 显示结果
+        function showResult() {
+            // 隐藏问题容器和导航按钮
+            document.querySelector('.question-container.active').classList.remove('active');
+            document.querySelector('.navigation').style.display = 'none';
+            document.querySelector('.progress-bar').style.display = 'none';
+            
+            // 计算匹配的人格类型
+            const matchedPersonality = findMatchedPersonality();
+            
+            // 显示结果容器
+            resultContainer.style.display = 'block';
+            
+            // 更新结果内容
+            document.getElementById('poet-name').textContent = matchedPersonality.poet;
+            document.getElementById('poet-period').textContent = matchedPersonality.period;
+            document.getElementById('personality-type').textContent = `${matchedPersonality.type} ${matchedPersonality.name}`;
+            document.getElementById('poet-image').src = matchedPersonality.image;
+            document.getElementById('personality-description').innerHTML = matchedPersonality.personalityDescription;
+            document.getElementById('poet-description').innerHTML = matchedPersonality.poetDescription;
+            document.getElementById('poem-example').innerHTML = matchedPersonality.poem;
+            
+            // 更新人格特质
+            const traitsContainer = document.getElementById('personality-traits');
+            traitsContainer.innerHTML = '';
+            matchedPersonality.traits.forEach(trait => {
+                const traitElement = document.createElement('div');
+                traitElement.className = 'trait';
+                traitElement.textContent = trait;
+                traitsContainer.appendChild(traitElement);
+            });
+        }
+        
+        // 查找匹配的人格类型
+        function findMatchedPersonality() {
+            // 统计每个维度的选择
+            const dimensionCount = {
+                'E': 0, 'I': 0,
+                'S': 0, 'N': 0,
+                'T': 0, 'F': 0,
+                'J': 0, 'P': 0
+            };
+            
+            userAnswers.forEach(answer => {
+                if (dimensionCount.hasOwnProperty(answer)) {
+                    dimensionCount[answer]++;
+                }
+            });
+            
+            // 确定每个维度的倾向
+            const personalityCode = 
+                (dimensionCount['E'] > dimensionCount['I'] ? 'E' : 'I') +
+                (dimensionCount['S'] > dimensionCount['N'] ? 'S' : 'N') +
+                (dimensionCount['T'] > dimensionCount['F'] ? 'T' : 'F') +
+                (dimensionCount['J'] > dimensionCount['P'] ? 'J' : 'P');
+            
+            // 获取对应的人格类型数据
+            const personalityData = personalityTypes[personalityCode];
+            
+            return {
+                type: personalityCode,
+                name: personalityData.name,
+                poet: personalityData.poet,
+                period: personalityData.period,
+                image: personalityData.image,
+                traits: personalityData.traits,
+                personalityDescription: personalityData.description,
+                poetDescription: personalityData.poetDescription,
+                poem: personalityData.poem
+            };
+        }
+        
+        // 重新开始测试
+        function restartTest() {
+            // 重置状态
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            
+            // 重置UI
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            document.querySelector('.navigation').style.display = 'flex';
+            document.querySelector('.progress-bar').style.display = 'block';
+            resultContainer.style.display = 'none';
+            
+            // 显示第一题
+            questionContainers.forEach((container, index) => {
+                if (index === 0) {
+                    container.classList.add('active');
+                } else {
+                    container.classList.remove('active');
+                }
+            });
+            
+            updateProgressBar();
+            updateButtonState();
+        }
+        
+        // 初始化应用
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
